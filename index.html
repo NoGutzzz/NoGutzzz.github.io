@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noah Gutierrez | Robotics Engineering Portfolio</title>
+<title>Noah Gutierrez | Robotics Engineering</title>
 
 <style>
 * {
@@ -20,9 +20,6 @@ body {
     font-size: 0.95rem;
 }
 
-/* =========================
-   NAVIGATION
-========================= */
 nav {
     position: sticky;
     top: 0;
@@ -59,9 +56,6 @@ nav {
     color: #60a5fa;
 }
 
-/* =========================
-   HERO
-========================= */
 header {
     padding: 40px 20px 30px;
     text-align: center;
@@ -129,9 +123,6 @@ h1 {
     transform: translateY(-1px);
 }
 
-/* =========================
-   MAIN CONTENT
-========================= */
 main {
     max-width: 1000px;
     margin: auto;
@@ -146,9 +137,6 @@ h2 {
     font-size: 1.35rem;
     color: #93c5fd;
     margin: 0 0 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
 }
 
 h3 {
@@ -197,14 +185,10 @@ h3 {
     white-space: nowrap;
 }
 
-/* =========================
-   TOP TWO CARDS WITH BANNERS
-========================= */
 .card-with-banner {
     padding: 0;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
 }
 
 .card-body {
@@ -216,13 +200,9 @@ h3 {
     aspect-ratio: 16 / 9;
     object-fit: cover;
     display: block;
-    margin: 0;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* =========================
-   CALLOUT BANNER
-========================= */
 .opportunity-banner {
     background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(17, 28, 50, 0.95));
     border: 1px solid rgba(96, 165, 250, 0.4);
@@ -250,9 +230,6 @@ h3 {
     font-size: 0.88rem;
 }
 
-/* =========================
-   TWO-COLUMN GRID SECTIONS
-========================= */
 .two-col-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -260,9 +237,6 @@ h3 {
     align-items: stretch;
 }
 
-/* =========================
-   EXPERIENCE, CLUBS & THUMBNAILS
-========================= */
 .header-with-thumb {
     display: flex;
     align-items: center;
@@ -315,9 +289,6 @@ h3 {
     border: 1px solid rgba(56, 189, 248, 0.2);
 }
 
-/* =========================
-   PROJECTS
-========================= */
 .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -365,12 +336,10 @@ h3 {
     color: white;
 }
 
-/* =========================
-   SKILLS & BADGES
-========================= */
 .skill-group {
     margin-bottom: 14px;
 }
+
 .skill-group:last-child {
     margin-bottom: 0;
 }
@@ -400,9 +369,6 @@ h3 {
     font-weight: 500;
 }
 
-/* =========================
-   CONTACT & RESUME BAR
-========================= */
 .contact-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -422,9 +388,6 @@ h3 {
     text-decoration: underline;
 }
 
-/* =========================
-   FOOTER
-========================= */
 footer {
     text-align: center;
     padding: 24px 20px;
@@ -433,9 +396,6 @@ footer {
     border-top: 1px solid rgba(255,255,255,0.07);
 }
 
-/* =========================
-   MOBILE
-========================= */
 @media (max-width: 768px) {
     .two-col-grid {
         grid-template-columns: 1fr;
@@ -461,16 +421,13 @@ footer {
 
 <body>
 
-<!-- =========================
-     NAVIGATION
-========================= -->
 <nav>
     <div class="nav-container">
         <div class="nav-name">Noah Gutierrez</div>
         <div class="nav-links">
             <a href="#about">About</a>
             <a href="#experience">Experience</a>
-            <a href="#associations">Associations</a>
+            <a href="#associations">Clubs</a>
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
             <a href="#contact">Contact</a>
@@ -478,45 +435,38 @@ footer {
     </div>
 </nav>
 
-<!-- =========================
-     HERO
-========================= -->
 <header>
     <img src="profile.jpg" alt="Noah Gutierrez" class="profile-pic" onerror="this.src='https://github.com/NoGutzzz.png'">
 
     <h1>Noah Gutierrez</h1>
-    <p class="hero-subtitle">Robotics Engineering Student at the University of Connecticut</p>
+    <p class="hero-subtitle">Robotics Engineering student at UConn</p>
     <p class="hero-description">
-        Focusing on robotics, automation, programming, CAD, fabrication, and engineering design.
+        Interested in robotics, mechanical design, electronics, and building things that actually move.
     </p>
 
     <div class="links">
         <a href="https://github.com/NoGutzzz" target="_blank">GitHub</a>
         <a href="https://www.linkedin.com/in/noahgutierrezzz/" target="_blank">LinkedIn</a>
         <a href="mailto:noahgutierrezzz34@gmail.com">Email</a>
-        <a href="Resume of Noah Gutierrez (5).pdf" target="_blank" style="background:#059669;">Resume (PDF)</a>
+        <a href="Resume of Noah Gutierrez (5).pdf" target="_blank" style="background:#059669;">Resume</a>
     </div>
 </header>
 
 <main>
 
-<!-- =========================
-     ABOUT & EDUCATION (COMPACT 2-COL)
-========================= -->
 <div class="two-col-grid" id="about" style="margin-top: 15px;">
     <section>
-        <h2>About Me</h2>
+        <h2>About</h2>
         <div class="card card-with-banner">
             <div class="card-body">
                 <p>
-                    Robotics Engineering student at the University of Connecticut with interests spanning mechanical design, embedded electronics, and software automation.
+                    Robotics Engineering student at the University of Connecticut. I like working on projects that combine mechanical design, electronics, and code.
                 </p>
                 <p>
-                    Dedicated to hands-on projects that bridge the gap between software algorithms and physical hardware mechanisms.
+                    Most of my time goes into hands-on builds — whether that’s CAD, wiring, or just figuring out why something isn’t working the way it should.
                 </p>
             </div>
-            <!-- 16:9 Banner flush with bottom of card -->
-            <img src="IMG_1186 Medium.png" alt="Noah working on engineering projects" class="bottom-card-banner" onerror="this.style.display='none'">
+            <img src="IMG_1186 Medium.png" alt="Working on a project" class="bottom-card-banner" onerror="this.style.display='none'">
         </div>
     </section>
 
@@ -527,68 +477,56 @@ footer {
                 <div class="experience-header">
                     <div>
                         <h3>University of Connecticut</h3>
-                        <p class="experience-company">B.S. in Robotics Engineering</p>
+                        <p class="experience-company">B.S. Robotics Engineering</p>
                     </div>
-                    <div class="date">Exp. Spring 2030</div>
+                    <div class="date">Expected Spring 2030</div>
                 </div>
                 <p>
-                    Building core foundations across computer science, electrical systems, mechanics, 3D prototyping, and robotics control.
+                    Currently building foundations in computer science, electrical systems, mechanics, and control.
                 </p>
             </div>
-            <!-- 16:9 Banner flush with bottom of card -->
-            <img src="uconn-banner.png" alt="University of Connecticut Campus" class="bottom-card-banner" onerror="this.style.display='none'">
+            <img src="uconn-banner.png" alt="UConn campus" class="bottom-card-banner" onerror="this.style.display='none'">
         </div>
     </section>
 </div>
 
-<!-- =========================
-     EXPERIENCE
-========================= -->
 <section id="experience">
-    <h2>Work Experience & Objectives</h2>
-    
-    <!-- OPPORTUNITY BANNER -->
+    <h2>Experience</h2>
+
     <div class="opportunity-banner">
         <div>
-            <strong>🎯 Seeking Summer Internships & Engineering Experience</strong>
-            <p>Actively looking for hands-on robotics, mechanical, electrical, and software engineering opportunities.</p>
+            <strong>Looking for summer internships</strong>
+            <p>Open to robotics, mechanical, electrical, or software engineering roles.</p>
         </div>
-        <a href="mailto:noahgutierrezzz34@gmail.com" class="project-link" style="font-size: 0.9rem;">Get in Touch →</a>
+        <a href="mailto:noahgutierrezzz34@gmail.com" class="project-link" style="font-size: 0.9rem;">Email me →</a>
     </div>
 
     <div class="card">
         <div class="experience-header">
             <div class="header-with-thumb">
-                <img src="dunkin-thumb.png" alt="Dunkin' Logo" class="item-thumb" onerror="this.style.display='none'">
+                <img src="dunkin-thumb.png" alt="Dunkin'" class="item-thumb" onerror="this.style.display='none'">
                 <div>
-                    <h3>Team Member / Managerial Responsibilities</h3>
-                    <p class="experience-company">Dunkin' — Milford, Connecticut</p>
+                    <h3>Team Member</h3>
+                    <p class="experience-company">Dunkin' — Milford, CT</p>
                 </div>
             </div>
             <div class="date">Seasonal</div>
         </div>
-        <p>
-            Fast-paced customer service and operational support, handling store workflows, inventory, and shift leadership:
-        </p>
         <ul>
-            <li>Managed front-counter, drive-thru operations, and beverage production during high-volume periods.</li>
-            <li>Assisted with onboarding and training new employees on operating standards and store procedures.</li>
-            <li>Handled store announcements, coordinated replacement product inventory, and assisted with shift management duties.</li>
+            <li>Worked front counter and drive-thru during busy shifts</li>
+            <li>Helped train new hires on store procedures</li>
+            <li>Handled inventory restocks and some shift coordination</li>
         </ul>
     </div>
 </section>
 
-<!-- =========================
-     ASSOCIATIONS & CAMPUS INVOLVEMENT
-========================= -->
 <section id="associations">
-    <h2>Associations & Campus Involvement</h2>
+    <h2>Clubs</h2>
     <div class="two-col-grid">
-        <!-- 1. Electric Boat Racing Club -->
         <div class="card">
             <div class="experience-header">
                 <div class="header-with-thumb">
-                    <img src="electric-boat-thumb.png" alt="Electric Boat Racing Logo" class="item-thumb" onerror="this.style.display='none'">
+                    <img src="electric-boat-thumb.png" alt="Electric Boat Racing" class="item-thumb" onerror="this.style.display='none'">
                     <div>
                         <h3>
                             <a class="club-title-link" href="https://my.uconn.edu/prospective_student_visitor/uconntact/organization?filter=&feed=uconntact&id=b625c861-7618-5e8a-b53e-106ec1c71c95" target="_blank" rel="noopener">
@@ -598,37 +536,16 @@ footer {
                         <p class="experience-company">University of Connecticut</p>
                     </div>
                 </div>
-                <div class="date">September 14th, 2026 – Present</div>
-            </div>
-            <span class="club-role">Active Member</span>
-            <p>Collaborating on marine powertrain design, hull mechanics, and electric propulsion integration for competitive collegiate watercraft racing.</p>
-        </div>
-
-        <!-- 2. Frost Robotics Club -->
-        <div class="card">
-            <div class="experience-header">
-                <div class="header-with-thumb">
-                    <img src="frost-thumb.png" alt="Frost Robotics Logo" class="item-thumb" onerror="this.style.display='none'">
-                    <div>
-                        <h3>
-                            <a class="club-title-link" href="https://my.uconn.edu/prospective_student_visitor/uconntact/organization?filter=&feed=uconntact&id=a4eb8c60-c24a-5a0b-8816-22a4440c30da" target="_blank" rel="noopener">
-                                Frost Robotics Club ↗
-                            </a>
-                        </h3>
-                        <p class="experience-company">University of Connecticut</p>
-                    </div>
-                </div>
-                <div class="date">September 14th, 2026 – Present</div>
+                <div class="date">Sept 2026 – Present</div>
             </div>
             <span class="club-role">Member</span>
-            <p>Designing, manufacturing, and wiring 3 lb combat robots and autonomous arm platforms; developing hands-on CAD, machining, and embedded control skills.</p>
+            <p>Working on electric propulsion systems, hull design, and powertrain integration for collegiate racing boats.</p>
         </div>
 
-        <!-- 3. Heart and Mind Club -->
         <div class="card">
             <div class="experience-header">
                 <div class="header-with-thumb">
-                    <img src="heart-mind-thumb.png" alt="Heart and Mind Club Logo" class="item-thumb" onerror="this.style.display='none'">
+                    <img src="heart-mind-thumb.png" alt="Heart and Mind Club" class="item-thumb" onerror="this.style.display='none'">
                     <div>
                         <h3>
                             <a class="club-title-link" href="https://my.uconn.edu/prospective_student_visitor/uconntact/organization?filter=&feed=uconntact&id=a952e9a0-91ea-5cf3-a2ba-e1fc1cb483b9" target="_blank" rel="noopener">
@@ -638,28 +555,25 @@ footer {
                         <p class="experience-company">University of Connecticut</p>
                     </div>
                 </div>
-                <div class="date">September 14th, 2026 – Present</div>
+                <div class="date">Sept 2026 – Present</div>
             </div>
             <span class="club-role">Member</span>
-            <p>Participating in student wellbeing, community discussions, mental mindfulness practices, and collaborative cross-discipline campus events.</p>
+            <p>Involved in student wellbeing events and campus community activities.</p>
         </div>
     </div>
 </section>
 
-<!-- =========================
-     PROJECTS
-========================= -->
 <section id="projects">
     <h2>Projects</h2>
     <div class="project-grid">
         <div class="project-card">
             <div>
                 <h3>Cisco Bot</h3>
-                <p>A Python-based automation platform featuring command processing, AI tools, and feed integrations.</p>
+                <p>Python automation bot with command handling, AI tools, and feed integrations.</p>
                 <ul>
                     <li>Automated posting and feed systems</li>
-                    <li>AI-assisted search integration & image analysis</li>
-                    <li>Interactive gaming features</li>
+                    <li>AI search and image analysis</li>
+                    <li>Some interactive gaming features</li>
                 </ul>
             </div>
             <a class="project-link" href="https://github.com/NoGutzzz/Cisco-Bot" target="_blank">View on GitHub →</a>
@@ -667,107 +581,84 @@ footer {
 
         <div class="project-card">
             <div>
-                <h3>Fabrication & CAD Projects</h3>
-                <p>Hands-on engineering and carpentry builds involving structural planning, measurement, and assembly.</p>
+                <h3>Fabrication & Builds</h3>
+                <p>Various hands-on construction and woodworking projects.</p>
                 <ul>
-                    <li>4' × 16' Chicken Coop and Run</li>
-                    <li>Duck House & Custom Bed Frame</li>
-                    <li>Outdoor Sofa Set & Ventilated Workshop Table</li>
+                    <li>4' × 16' chicken coop and run</li>
+                    <li>Duck house and custom bed frame</li>
+                    <li>Outdoor sofa set and workshop table</li>
                 </ul>
             </div>
-            <span class="date" style="color: #94a3b8; font-size: 0.8rem;">CAD / Physical Builds</span>
+            <span class="date" style="color: #94a3b8; font-size: 0.8rem;">Physical builds</span>
         </div>
     </div>
 </section>
 
-<!-- =========================
-     SKILLS & FOCUS AREAS
-========================= -->
 <section id="skills">
-    <h2>Skills & Focus Areas</h2>
+    <h2>Skills</h2>
     <div class="card">
         <div class="skill-group">
-            <h4>Engineering Focus Areas</h4>
+            <h4>Technical</h4>
             <div class="skill-container">
-                <span class="skill">Robotics Systems</span>
-                <span class="skill">Mechanical Engineering</span>
+                <span class="skill">Robotics</span>
+                <span class="skill">Mechanical Design</span>
                 <span class="skill">Electrical Systems</span>
-                <span class="skill">Computer Science</span>
-                <span class="skill">3D Modeling</span>
+                <span class="skill">Python</span>
+                <span class="skill">CAD</span>
                 <span class="skill">3D Printing</span>
-                <span class="skill">Automation</span>
                 <span class="skill">Embedded Systems</span>
-                <span class="skill">Fabrication & Machining</span>
+                <span class="skill">Git</span>
             </div>
         </div>
 
         <div class="skill-group" style="margin-top: 14px;">
-            <h4>Fabrication & Workshop Skills</h4>
+            <h4>Workshop</h4>
             <div class="skill-container">
                 <span class="skill">Carpentry</span>
-                <span class="skill">Material Planning</span>
-                <span class="skill">Structural Measurement</span>
-                <span class="skill">Power Tool Operation</span>
-                <span class="skill">Rapid Prototyping</span>
+                <span class="skill">Power Tools</span>
+                <span class="skill">Prototyping</span>
+                <span class="skill">Fabrication</span>
             </div>
         </div>
 
         <div class="skill-group" style="margin-top: 14px;">
-            <h4>Tools & Software</h4>
+            <h4>Other</h4>
             <div class="skill-container">
-                <span class="skill">Python</span>
-                <span class="skill">CAD Software</span>
-                <span class="skill">AI Prompting</span>
-                <span class="skill">AI Understanding</span>
-                <span class="skill">Git & GitHub</span>
-                <span class="skill">Computer Vision</span>
-            </div>
-        </div>
-
-        <div class="skill-group" style="margin-top: 14px;">
-            <h4>Personal & Professional Strengths</h4>
-            <div class="skill-container">
-                <span class="skill">Dedicated</span>
-                <span class="skill">Fast Learner</span>
-                <span class="skill">Leadership</span>
-                <span class="skill">Teamwork</span>
                 <span class="skill">Problem Solving</span>
-                <span class="skill">Operations Management</span>
+                <span class="skill">Teamwork</span>
+                <span class="skill">Fast Learner</span>
             </div>
         </div>
     </div>
 </section>
 
-<!-- =========================
-     CONTACT
-========================= -->
 <section id="contact">
     <h2>Contact</h2>
     <div class="card">
         <div class="contact-grid">
             <div class="contact-item">
-                <strong>Phone:</strong><br>
+                <strong>Phone</strong><br>
                 <a href="tel:2032232223">(203) 223-2223</a>
             </div>
             <div class="contact-item">
-                <strong>Email:</strong><br>
+                <strong>Email</strong><br>
                 <a href="mailto:noahgutierrezzz34@gmail.com">noahgutierrezzz34@gmail.com</a>
             </div>
             <div class="contact-item">
-                <strong>Location:</strong><br>
-                <span>Milford, CT / UConn Storrs</span>
+                <strong>Location</strong><br>
+                Milford, CT / UConn Storrs
             </div>
             <div class="contact-item">
-                <strong>LinkedIn:</strong><br>
+                <strong>LinkedIn</strong><br>
                 <a href="https://www.linkedin.com/in/noahgutierrezzz/" target="_blank">linkedin.com/in/noahgutierrezzz</a>
             </div>
             <div class="contact-item">
-                <strong>12Twenty:</strong><br>
-                <a href="https://uconn.12twenty.com/students/profile?tab=home" target="_blank">uconn.12twenty.com/profile</a>
+                <strong>GitHub</strong><br>
+                <a href="https://github.com/NoGutzzz" target="_blank">github.com/NoGutzzz</a>
             </div>
             <div class="contact-item">
-                <strong>GitHub:</strong><br>
-                <a href="https://github.com/NoGutzzz" target="_blank">github.com/NoGutzzz</a>
+                <strong>12Twenty</strong><br>
+                <a href="https://uconn.12twenty.com/students/profile?tab=home" target="_blank">uconn.12twenty.com</a>
             </div>
         </div>
     </div>
@@ -776,7 +667,7 @@ footer {
 </main>
 
 <footer>
-    © 2026 Noah Gutierrez · Robotics Engineering
+    © 2026 Noah Gutierrez
 </footer>
 
 </body>
