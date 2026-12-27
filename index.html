@@ -3,672 +3,259 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noah Gutierrez | Robotics Engineering</title>
-
+<title>Noah Gutierrez</title>
+<meta name="description" content="Noah Gutierrez, Robotics Engineering student at UConn. Carpentry builds, robotics and code.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
 <style>
-* {
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+:root {
+    --paper: #fbfbfa;
+    --ink: #1c2126;
+    --soft: #59626b;
+    --line: #d8dcdf;
+    --blue: #0e3a6e;
+    --ply: #e9e1d3;
 }
-
+* { box-sizing: border-box; }
 body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: #0b1120;
-    color: #e5e7eb;
-    line-height: 1.5;
-    font-size: 0.95rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
 }
+.page { max-width: 780px; margin: 0 auto; padding: 0 22px; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(11, 17, 32, 0.94);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-}
+nav { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-top: 18px; font-size: .95rem; }
 
-.nav-container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 10px 20px;
+header { display: flex; gap: 28px; align-items: center; padding: 48px 0 8px; }
+.me { width: 148px; height: 148px; object-fit: cover; border-radius: 6px; background: var(--ply); flex-shrink: 0; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 8px; }
+header p { margin: 0 0 10px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 600; }
+
+section { margin-top: 52px; scroll-margin-top: 16px; }
+h2 { font-size: 1.5rem; margin: 0 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+h3 { font-size: 1.1rem; margin: 0; }
+p { margin: 0 0 12px; max-width: 68ch; }
+ul { margin: 6px 0 0; padding-left: 20px; }
+
+.wide-photo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; margin-top: 16px; }
+
+.entry { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.entry:last-child { border-bottom: 0; }
+.row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; }
+.when, .where { color: var(--soft); font-size: .95rem; }
+.where { margin-bottom: 6px; }
+.with-thumb { display: flex; gap: 16px; }
+.with-thumb > div { flex: 1; }
+.thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+
+details { border-bottom: 1px solid var(--line); }
+details + details { margin-top: 4px; }
+summary {
+    cursor: pointer;
+    list-style: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
-}
-
-.nav-name {
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: white;
-}
-
-.nav-links a {
-    color: #94a3b8;
-    text-decoration: none;
-    margin-left: 18px;
-    font-size: 0.9rem;
-    transition: 0.2s;
-}
-
-.nav-links a:hover {
-    color: #60a5fa;
-}
-
-header {
-    padding: 40px 20px 30px;
-    text-align: center;
-    background:
-        radial-gradient(circle at top, rgba(37,99,235,0.25), transparent 60%),
-        linear-gradient(180deg, #172554 0%, #0b1120 100%);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-
-.profile-pic {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #60a5fa;
-    margin-bottom: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-    background-color: #1e293b;
-}
-
-h1 {
-    font-size: 2.25rem;
-    margin: 0 0 6px;
-    color: white;
-    font-weight: 700;
-}
-
-.hero-subtitle {
-    font-size: 1.05rem;
-    color: #93c5fd;
-    max-width: 650px;
-    margin: 0 auto 8px;
-}
-
-.hero-description {
-    max-width: 620px;
-    margin: 0 auto;
-    color: #cbd5e1;
-    font-size: 0.92rem;
-}
-
-.links {
-    margin-top: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-}
-
-.links a {
-    display: inline-flex;
-    align-items: center;
-    color: white;
-    background: #1d4ed8;
-    padding: 6px 14px;
-    border-radius: 6px;
-    text-decoration: none;
+    padding: 12px 0;
+    font-size: 1.2rem;
     font-weight: 600;
-    font-size: 0.85rem;
-    transition: 0.2s;
 }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "Show"; font-size: .9rem; font-weight: 400; color: var(--blue); }
+details[open] > summary::after { content: "Hide"; }
 
-.links a:hover {
-    background: #2563eb;
-    transform: translateY(-1px);
-}
-
-main {
-    max-width: 1000px;
-    margin: auto;
-    padding: 10px 20px 30px;
-}
-
-section {
-    padding: 18px 0;
-}
-
-h2 {
-    font-size: 1.35rem;
-    color: #93c5fd;
-    margin: 0 0 12px;
-}
-
-h3 {
-    color: white;
-    font-size: 1.05rem;
-    margin: 0 0 4px;
-}
-
-.card {
-    background: #111c32;
-    border: 1px solid rgba(255,255,255,0.07);
-    padding: 16px 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    transition: 0.2s;
-    overflow: hidden;
-}
-
-.card:hover {
-    border-color: rgba(96,165,250,0.35);
-}
-
-.card p {
-    color: #cbd5e1;
-    margin: 0 0 8px;
-}
-
-.card p:last-child {
-    margin-bottom: 0;
-}
-
-.card ul {
-    color: #cbd5e1;
-    margin: 6px 0 0;
-    padding-left: 20px;
-}
-
-.card li {
-    margin-bottom: 4px;
-}
-
-.date {
-    color: #60a5fa;
-    font-size: 0.82rem;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.card-with-banner {
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.card-body {
-    padding: 16px 20px 14px;
-}
-
-.bottom-card-banner {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    display: block;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.opportunity-banner {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(17, 28, 50, 0.95));
-    border: 1px solid rgba(96, 165, 250, 0.4);
-    border-left: 4px solid #3b82f6;
-    padding: 14px 18px;
-    border-radius: 8px;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.opportunity-banner strong {
-    color: #93c5fd;
-    font-size: 0.98rem;
-    display: block;
-    margin-bottom: 2px;
-}
-
-.opportunity-banner p {
-    margin: 0;
-    color: #cbd5e1;
-    font-size: 0.88rem;
-}
-
-.two-col-grid {
+.builds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 22px; padding: 6px 0 26px; }
+figure { margin: 0; }
+.photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--ply);
+    border-radius: 4px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    align-items: stretch;
-}
-
-.header-with-thumb {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.item-thumb {
-    width: 69px;
-    height: 69px;
-    border-radius: 8px;
-    object-fit: cover;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background-color: #1e293b;
-    flex-shrink: 0;
-}
-
-.experience-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
+    place-items: center;
+    color: #6b5f49;
+    font-size: .9rem;
+    overflow: hidden;
     margin-bottom: 10px;
 }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+figcaption p { margin: 4px 0 0; font-size: .98rem; }
 
-.experience-company {
-    color: #93c5fd;
-    font-size: 0.9rem;
-    margin: 2px 0 0;
-}
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 22px; margin: 0; }
+dt { font-weight: 600; }
+dd { margin: 0; overflow-wrap: anywhere; }
 
-.club-title-link {
-    color: white;
-    text-decoration: none;
-    transition: 0.2s;
-}
+footer { margin-top: 56px; padding: 18px 0 32px; border-top: 1px solid var(--line); color: var(--soft); font-size: .9rem; }
 
-.club-title-link:hover {
-    color: #60a5fa;
-    text-decoration: underline;
-}
-
-.club-role {
-    display: inline-block;
-    color: #38bdf8;
-    font-size: 0.8rem;
-    background: rgba(56, 189, 248, 0.1);
-    padding: 2px 8px;
-    border-radius: 4px;
-    margin-bottom: 6px;
-    border: 1px solid rgba(56, 189, 248, 0.2);
-}
-
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-}
-
-.project-card {
-    background: #111c32;
-    border: 1px solid rgba(255,255,255,0.07);
-    padding: 16px 18px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: 0.2s;
-}
-
-.project-card:hover {
-    transform: translateY(-2px);
-    border-color: #3b82f6;
-}
-
-.project-card p {
-    margin: 4px 0 8px;
-    color: #cbd5e1;
-    font-size: 0.9rem;
-}
-
-.project-card ul {
-    margin: 0 0 12px;
-    padding-left: 18px;
-    color: #cbd5e1;
-    font-size: 0.88rem;
-}
-
-.project-link {
-    display: inline-block;
-    color: #60a5fa;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.88rem;
-}
-
-.project-link:hover {
-    color: white;
-}
-
-.skill-group {
-    margin-bottom: 14px;
-}
-
-.skill-group:last-child {
-    margin-bottom: 0;
-}
-
-.skill-group h4 {
-    margin: 0 0 6px;
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #94a3b8;
-}
-
-.skill-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.skill {
-    display: inline-block;
-    background: #1e293b;
-    border: 1px solid rgba(96,165,250,0.25);
-    color: #e2e8f0;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.82rem;
-    font-weight: 500;
-}
-
-.contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
-}
-
-.contact-item {
-    font-size: 0.9rem;
-}
-
-.contact-item a {
-    color: #60a5fa;
-    text-decoration: none;
-}
-
-.contact-item a:hover {
-    text-decoration: underline;
-}
-
-footer {
-    text-align: center;
-    padding: 24px 20px;
-    color: #64748b;
-    font-size: 0.85rem;
-    border-top: 1px solid rgba(255,255,255,0.07);
-}
-
-@media (max-width: 768px) {
-    .two-col-grid {
-        grid-template-columns: 1fr;
-    }
-    .nav-container {
-        flex-direction: column;
-        gap: 8px;
-    }
-    .nav-links a {
-        margin: 0 6px;
-        font-size: 0.85rem;
-    }
-    h1 {
-        font-size: 1.85rem;
-    }
-    .experience-header {
-        flex-direction: column;
-        gap: 4px;
-    }
+@media (max-width: 600px) {
+    header { flex-direction: column; align-items: flex-start; padding-top: 30px; gap: 18px; }
+    h1 { font-size: 2rem; }
+    .builds { grid-template-columns: 1fr; }
+    dl { grid-template-columns: 1fr; gap: 0; }
+    dd { margin-bottom: 10px; }
+    .thumb { width: 44px; height: 44px; }
 }
 </style>
 </head>
-
 <body>
+<div class="page">
 
-<nav>
-    <div class="nav-container">
-        <div class="nav-name">Noah Gutierrez</div>
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#associations">Clubs</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </div>
+<nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#clubs">Clubs</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
 </nav>
 
 <header>
-    <img src="profile.jpg" alt="Noah Gutierrez" class="profile-pic" onerror="this.src='https://github.com/NoGutzzz.png'">
-
-    <h1>Noah Gutierrez</h1>
-    <p class="hero-subtitle">Robotics Engineering student at UConn</p>
-    <p class="hero-description">
-        Interested in robotics, mechanical design, electronics, and building things that actually move.
-    </p>
-
-    <div class="links">
-        <a href="https://github.com/NoGutzzz" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/noahgutierrezzz/" target="_blank">LinkedIn</a>
-        <a href="mailto:noahgutierrezzz34@gmail.com">Email</a>
-        <a href="Resume of Noah Gutierrez (5).pdf" target="_blank" style="background:#059669;">Resume</a>
+    <img class="me" src="profile.jpg" alt="Noah Gutierrez" onerror="this.onerror=null;this.src='https://github.com/NoGutzzz.png'">
+    <div>
+        <h1>Noah Gutierrez</h1>
+        <p>I study Robotics Engineering at UConn, and I like building things: furniture, chicken coops, bots.</p>
+        <div class="links">
+            <a href="Resume of Noah Gutierrez (5).pdf" target="_blank" rel="noopener">Resume</a>
+            <a href="https://github.com/NoGutzzz" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/noahgutierrezzz/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:noahgutierrezzz34@gmail.com">Email</a>
+        </div>
     </div>
 </header>
 
 <main>
 
-<div class="two-col-grid" id="about" style="margin-top: 15px;">
-    <section>
-        <h2>About</h2>
-        <div class="card card-with-banner">
-            <div class="card-body">
-                <p>
-                    Robotics Engineering student at the University of Connecticut. I like working on projects that combine mechanical design, electronics, and code.
-                </p>
-                <p>
-                    Most of my time goes into hands-on builds — whether that’s CAD, wiring, or just figuring out why something isn’t working the way it should.
-                </p>
-            </div>
-            <img src="IMG_1186 Medium.png" alt="Working on a project" class="bottom-card-banner" onerror="this.style.display='none'">
-        </div>
-    </section>
-
-    <section>
-        <h2>Education</h2>
-        <div class="card card-with-banner">
-            <div class="card-body">
-                <div class="experience-header">
-                    <div>
-                        <h3>University of Connecticut</h3>
-                        <p class="experience-company">B.S. Robotics Engineering</p>
-                    </div>
-                    <div class="date">Expected Spring 2030</div>
-                </div>
-                <p>
-                    Currently building foundations in computer science, electrical systems, mechanics, and control.
-                </p>
-            </div>
-            <img src="uconn-banner.png" alt="UConn campus" class="bottom-card-banner" onerror="this.style.display='none'">
-        </div>
-    </section>
-</div>
-
-<section id="experience">
-    <h2>Experience</h2>
-
-    <div class="opportunity-banner">
-        <div>
-            <strong>Looking for summer internships</strong>
-            <p>Open to robotics, mechanical, electrical, or software engineering roles.</p>
-        </div>
-        <a href="mailto:noahgutierrezzz34@gmail.com" class="project-link" style="font-size: 0.9rem;">Email me →</a>
-    </div>
-
-    <div class="card">
-        <div class="experience-header">
-            <div class="header-with-thumb">
-                <img src="dunkin-thumb.png" alt="Dunkin'" class="item-thumb" onerror="this.style.display='none'">
-                <div>
-                    <h3>Team Member</h3>
-                    <p class="experience-company">Dunkin' — Milford, CT</p>
-                </div>
-            </div>
-            <div class="date">Seasonal</div>
-        </div>
-        <ul>
-            <li>Worked front counter and drive-thru during busy shifts</li>
-            <li>Helped train new hires on store procedures</li>
-            <li>Handled inventory restocks and some shift coordination</li>
-        </ul>
-    </div>
-</section>
-
-<section id="associations">
-    <h2>Clubs</h2>
-    <div class="two-col-grid">
-        <div class="card">
-            <div class="experience-header">
-                <div class="header-with-thumb">
-                    <img src="electric-boat-thumb.png" alt="Electric Boat Racing" class="item-thumb" onerror="this.style.display='none'">
-                    <div>
-                        <h3>
-                            <a class="club-title-link" href="https://my.uconn.edu/prospective_student_visitor/uconntact/organization?filter=&feed=uconntact&id=b625c861-7618-5e8a-b53e-106ec1c71c95" target="_blank" rel="noopener">
-                                Electric Boat Racing Club ↗
-                            </a>
-                        </h3>
-                        <p class="experience-company">University of Connecticut</p>
-                    </div>
-                </div>
-                <div class="date">Sept 2026 – Present</div>
-            </div>
-            <span class="club-role">Member</span>
-            <p>Working on electric propulsion systems, hull design, and powertrain integration for collegiate racing boats.</p>
-        </div>
-
-        <div class="card">
-            <div class="experience-header">
-                <div class="header-with-thumb">
-                    <img src="heart-mind-thumb.png" alt="Heart and Mind Club" class="item-thumb" onerror="this.style.display='none'">
-                    <div>
-                        <h3>
-                            <a class="club-title-link" href="https://my.uconn.edu/prospective_student_visitor/uconntact/organization?filter=&feed=uconntact&id=a952e9a0-91ea-5cf3-a2ba-e1fc1cb483b9" target="_blank" rel="noopener">
-                                Heart and Mind Club ↗
-                            </a>
-                        </h3>
-                        <p class="experience-company">University of Connecticut</p>
-                    </div>
-                </div>
-                <div class="date">Sept 2026 – Present</div>
-            </div>
-            <span class="club-role">Member</span>
-            <p>Involved in student wellbeing events and campus community activities.</p>
-        </div>
-    </div>
+<section id="about">
+    <h2>About</h2>
+    <p>My favorite projects mix mechanical design, electronics and code. Most of my time goes into hands-on work, whether that’s CAD, wiring, or figuring out why something isn’t working the way it should.</p>
+    <p>I’m looking for a summer internship in robotics, mechanical, electrical or software engineering. If you have one, <a href="mailto:noahgutierrezzz34@gmail.com">send me an email</a>.</p>
+    <img class="wide-photo" src="IMG_1186 Medium.png" alt="Noah working on a project" onerror="this.remove()">
 </section>
 
 <section id="projects">
     <h2>Projects</h2>
-    <div class="project-grid">
-        <div class="project-card">
-            <div>
-                <h3>Cisco Bot</h3>
-                <p>Python automation bot with command handling, AI tools, and feed integrations.</p>
-                <ul>
-                    <li>Automated posting and feed systems</li>
-                    <li>AI search and image analysis</li>
-                    <li>Some interactive gaming features</li>
-                </ul>
-            </div>
-            <a class="project-link" href="https://github.com/NoGutzzz/Cisco-Bot" target="_blank">View on GitHub →</a>
-        </div>
 
-        <div class="project-card">
-            <div>
-                <h3>Fabrication & Builds</h3>
-                <p>Various hands-on construction and woodworking projects.</p>
-                <ul>
-                    <li>4' × 16' chicken coop and run</li>
-                    <li>Duck house and custom bed frame</li>
-                    <li>Outdoor sofa set and workshop table</li>
-                </ul>
+    <details open>
+        <summary>Carpentry</summary>
+        <div class="builds">
+            <figure>
+                <div class="photo">Photo coming soon<img src="images/printer-table.jpg" alt="3D printer table" onerror="this.remove()"></div>
+                <figcaption><h3>3D printer table</h3><p>A table built for my 3D printer.</p></figcaption>
+            </figure>
+            <figure>
+                <div class="photo">Photo coming soon<img src="images/lofted-bed.jpg" alt="Lofted bed with dresser underneath" onerror="this.remove()"></div>
+                <figcaption><h3>Lofted bed with dresser</h3><p>A raised bed with a dresser system built in underneath.</p></figcaption>
+            </figure>
+            <figure>
+                <div class="photo">Photo coming soon<img src="images/workbench.jpg" alt="Outdoor work bench" onerror="this.remove()"></div>
+                <figcaption><h3>Outdoor work bench</h3><p>A bench for working outside.</p></figcaption>
+            </figure>
+            <figure>
+                <div class="photo">Photo coming soon<img src="images/chicken-coop.jpg" alt="Chicken coop and run" onerror="this.remove()"></div>
+                <figcaption><h3>Chicken coop and run</h3><p>A 4′ × 16′ coop with an attached run.</p></figcaption>
+            </figure>
+        </div>
+        <p>I’ve also built a duck house and an outdoor sofa set.</p>
+    </details>
+
+    <details open>
+        <summary>Robotics and coding</summary>
+        <div class="builds">
+            <figure>
+                <div class="photo">Photo coming soon<img src="images/cisco-bot.jpg" alt="Cisco Bot screenshot" onerror="this.remove()"></div>
+                <figcaption>
+                    <h3>Cisco Bot</h3>
+                    <p>A Python bot that handles commands, automates posts and feeds, does AI search and image analysis, and has a few games.</p>
+                    <p><a href="https://github.com/NoGutzzz/Cisco-Bot" target="_blank" rel="noopener">Code on GitHub</a></p>
+                </figcaption>
+            </figure>
+            <figure>
+                <div class="photo">Photo coming soon<img src="images/robot-arm.jpg" alt="Scifimech T1110 robotic arm" onerror="this.remove()"></div>
+                <figcaption>
+                    <h3>Robotic arm (Scifimech T1110)</h3>
+                    <p>A building-block kit with a motorized arm and gripper on a tracked base, run by remote or app.</p>
+                </figcaption>
+            </figure>
+        </div>
+    </details>
+</section>
+
+<section id="experience">
+    <h2>Experience</h2>
+    <div class="entry with-thumb">
+        <img class="thumb" src="dunkin-thumb.png" alt="" onerror="this.remove()">
+        <div>
+            <div class="row"><h3>Team member, Dunkin’</h3><span class="when">Seasonal</span></div>
+            <div class="where">Milford, CT</div>
+            <ul>
+                <li>Worked front counter and drive-thru during busy shifts</li>
+                <li>Helped train new hires on store procedures</li>
+                <li>Handled inventory restocks and some shift coordination</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="education">
+    <h2>Education</h2>
+    <div class="row"><h3>University of Connecticut</h3><span class="when">Expected spring 2030</span></div>
+    <div class="where">B.S. Robotics Engineering</div>
+    <p>Currently building foundations in computer science, electrical systems, mechanics and control.</p>
+    <img class="wide-photo" src="uconn-banner.png" alt="UConn campus" onerror="this.remove()">
+</section>
+
+<section id="clubs">
+    <h2>Clubs</h2>
+    <div class="entry with-thumb">
+        <img class="thumb" src="electric-boat-thumb.png" alt="" onerror="this.remove()">
+        <div>
+            <div class="row">
+                <h3><a href="https://my.uconn.edu/prospective_student_visitor/uconntact/organization?filter=&amp;feed=uconntact&amp;id=b625c861-7618-5e8a-b53e-106ec1c71c95" target="_blank" rel="noopener">Electric Boat Racing Club</a></h3>
+                <span class="when">Since September 2026</span>
             </div>
-            <span class="date" style="color: #94a3b8; font-size: 0.8rem;">Physical builds</span>
+            <p>Member. We race in the Budget Warriors class (under $1,500, 6S battery). I’ve been researching dual-cable pulley steering and the drivetrain.</p>
+        </div>
+    </div>
+    <div class="entry with-thumb">
+        <img class="thumb" src="heart-mind-thumb.png" alt="" onerror="this.remove()">
+        <div>
+            <div class="row">
+                <h3><a href="https://my.uconn.edu/prospective_student_visitor/uconntact/organization?filter=&amp;feed=uconntact&amp;id=a952e9a0-91ea-5cf3-a2ba-e1fc1cb483b9" target="_blank" rel="noopener">Heart and Mind Club</a></h3>
+                <span class="when">Since September 2026</span>
+            </div>
+            <p>Member. I take part in student wellbeing events and campus community activities.</p>
         </div>
     </div>
 </section>
 
 <section id="skills">
     <h2>Skills</h2>
-    <div class="card">
-        <div class="skill-group">
-            <h4>Technical</h4>
-            <div class="skill-container">
-                <span class="skill">Robotics</span>
-                <span class="skill">Mechanical Design</span>
-                <span class="skill">Electrical Systems</span>
-                <span class="skill">Python</span>
-                <span class="skill">CAD</span>
-                <span class="skill">3D Printing</span>
-                <span class="skill">Embedded Systems</span>
-                <span class="skill">Git</span>
-            </div>
-        </div>
-
-        <div class="skill-group" style="margin-top: 14px;">
-            <h4>Workshop</h4>
-            <div class="skill-container">
-                <span class="skill">Carpentry</span>
-                <span class="skill">Power Tools</span>
-                <span class="skill">Prototyping</span>
-                <span class="skill">Fabrication</span>
-            </div>
-        </div>
-
-        <div class="skill-group" style="margin-top: 14px;">
-            <h4>Other</h4>
-            <div class="skill-container">
-                <span class="skill">Problem Solving</span>
-                <span class="skill">Teamwork</span>
-                <span class="skill">Fast Learner</span>
-            </div>
-        </div>
-    </div>
+    <dl>
+        <dt>Engineering</dt><dd>Robotics, mechanical design, electrical systems, embedded systems, CAD, 3D printing</dd>
+        <dt>Code</dt><dd>Python, Git</dd>
+        <dt>Workshop</dt><dd>Carpentry, power tools, prototyping, fabrication</dd>
+    </dl>
 </section>
 
 <section id="contact">
     <h2>Contact</h2>
-    <div class="card">
-        <div class="contact-grid">
-            <div class="contact-item">
-                <strong>Phone</strong><br>
-                <a href="tel:2032232223">(203) 223-2223</a>
-            </div>
-            <div class="contact-item">
-                <strong>Email</strong><br>
-                <a href="mailto:noahgutierrezzz34@gmail.com">noahgutierrezzz34@gmail.com</a>
-            </div>
-            <div class="contact-item">
-                <strong>Location</strong><br>
-                Milford, CT / UConn Storrs
-            </div>
-            <div class="contact-item">
-                <strong>LinkedIn</strong><br>
-                <a href="https://www.linkedin.com/in/noahgutierrezzz/" target="_blank">linkedin.com/in/noahgutierrezzz</a>
-            </div>
-            <div class="contact-item">
-                <strong>GitHub</strong><br>
-                <a href="https://github.com/NoGutzzz" target="_blank">github.com/NoGutzzz</a>
-            </div>
-            <div class="contact-item">
-                <strong>12Twenty</strong><br>
-                <a href="https://uconn.12twenty.com/students/profile?tab=home" target="_blank">uconn.12twenty.com</a>
-            </div>
-        </div>
-    </div>
+    <dl>
+        <dt>Email</dt><dd><a href="mailto:noahgutierrezzz34@gmail.com">noahgutierrezzz34@gmail.com</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+12032232223">(203) 223-2223</a></dd>
+        <dt>Location</dt><dd>Milford, CT and UConn Storrs</dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/noahgutierrezzz/" target="_blank" rel="noopener">noahgutierrezzz</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/NoGutzzz" target="_blank" rel="noopener">NoGutzzz</a></dd>
+    </dl>
 </section>
 
 </main>
 
-<footer>
-    © 2026 Noah Gutierrez
-</footer>
-
+<footer>© 2026 Noah Gutierrez</footer>
+</div>
 </body>
 </html>
